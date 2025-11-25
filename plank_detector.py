@@ -144,14 +144,20 @@ def main():
 
                 # Determine error type and set sound file
                 sound_to_play = None
+                
+                # --- LOGIC FIXED HERE ---
+                # Angle < 180 means body is folding in (Piking/High Hips)
                 if body_angle < 180 - CORRECT_PLANK_ANGLE_THRESHOLD:
-                    plank_state = "Low Hips"
-                    feedback = "Hips are too low!"
-                    sound_to_play = LOW_HIPS_SOUND_PATH
-                else: # body_angle > 180 + CORRECT_PLANK_ANGLE_THRESHOLD
                     plank_state = "High Hips"
                     feedback = "Hips are too high!"
                     sound_to_play = HIGH_HIPS_SOUND_PATH
+                
+                # Angle > 180 means body is folding out (Sagging/Low Hips)
+                else: 
+                    plank_state = "Low Hips"
+                    feedback = "Hips are too low!"
+                    sound_to_play = LOW_HIPS_SOUND_PATH
+                # ----------------------
 
                 # If the form is incorrect, play the specific sound once
                 if not sound_played and sound_to_play:
